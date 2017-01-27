@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Infinite Scroll</title>
+  <style>
+    body { margin: 0; background: #f1f2f6; }
+    .post { height: 200px; background: white; margin: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    .loader { text-align: center; padding: 20px; }
+  </style>
+</head>
+<body>
+  <div id="posts"></div>
+  <div class="loader" id="loader">Loading...</div>
+  <script>
+    let page = 1;
+    function load() {
+      document.getElementById('loader').style.display = 'block';
+      setTimeout(() => {
+        for(let i=0; i<5; i++) {
+          const post = document.createElement('div');
+          post.className = 'post';
+          post.textContent = `Post ${(page-1)*5 + i + 1}`;
+          document.getElementById('posts').appendChild(post);
+        }
+        document.getElementById('loader').style.display = 'none';
+        page++;
+      }, 1000);
+    }
+    load();
+    window.addEventListener('scroll', () => {
+      if(window.innerHeight + window.scrollY >= document.body.offsetHeight - 100) load();
+    });
+  </script>
+</body>
+</html>
